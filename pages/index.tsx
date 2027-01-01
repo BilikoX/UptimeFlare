@@ -60,17 +60,8 @@ export default function Home({
           }
           body { color: var(--mantine-color-text); }
         `}</style>
-        {/* Fill the iframe box (e.g. a 16:9 parent frame) instead of a fixed 222px card */}
-        <div
-          style={{
-            maxWidth: '810px',
-            height: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-          }}
-        >
-          <MonitorDetail monitor={monitor} state={state} chartColors={chartColors} chartFill />
+        <div style={{ maxWidth: '810px' }}>
+          <MonitorDetail monitor={monitor} state={state} chartColors={chartColors} />
         </div>
       </>
     )

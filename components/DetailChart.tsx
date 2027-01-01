@@ -30,12 +30,10 @@ export default function DetailChart({
   monitor,
   state,
   colors,
-  fill,
 }: {
   monitor: MonitorTarget
   state: MonitorState
   colors?: { line: string; text: string; grid: string }
-  fill?: boolean
 }) {
   const { t } = useTranslation('common')
   const lineColor = colors?.line ?? 'rgb(112, 119, 140)'
@@ -115,7 +113,7 @@ export default function DetailChart({
   }
 
   return (
-    <div style={fill ? { flex: '1 1 0', minHeight: 0 } : { height: '150px' }}>
+    <div style={{ height: '150px' }}>
       <Line options={options} data={data} />
     </div>
   )
