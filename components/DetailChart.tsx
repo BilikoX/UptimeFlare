@@ -29,11 +29,18 @@ ChartJS.register(
 export default function DetailChart({
   monitor,
   state,
+  colors,
+  fill,
 }: {
   monitor: MonitorTarget
   state: MonitorState
+  colors?: { line: string; text: string; grid: string }
+  fill?: boolean
 }) {
   const { t } = useTranslation('common')
+  const lineColor = colors?.line ?? 'rgb(112, 119, 140)'
+  const textColor = colors?.text ?? '#666'
+  const gridColor = colors?.grid ?? 'rgba(0, 0, 0, 0.1)'
   const latencyData = state.latency[monitor.id].map((point) => ({
     x: point.time * 1000,
     y: point.ping,
@@ -44,7 +51,7 @@ export default function DetailChart({
     datasets: [
       {
         data: latencyData,
-        borderColor: 'rgb(112, 119, 140)',
+        borderColor: lineColor,
         borderWidth: 2,
         radius: 0,
         cubicInterpolationMode: 'monotone' as const,
@@ -80,6 +87,7 @@ export default function DetailChart({
         display: true,
         text: t('Response times'),
         align: 'start' as const,
+        color: textColor,
       },
     },
     scales: {
@@ -89,13 +97,25 @@ export default function DetailChart({
           source: 'auto' as const,
           maxRotation: 0,
           autoSkip: true,
+          color: textColor,
+        },
+        grid: {
+          color: gridColor,
+        },
+      },
+      y: {
+        ticks: {
+          color: textColor,
+        },
+        grid: {
+          color: gridColor,
         },
       },
     },
   }
 
   return (
-    <div style={{ height: '150px' }}>
+    <div style={fill ? { flex: '1 1 0', minHeight: 0 } : { height: '150px' }}>
       <Line options={options} data={data} />
     </div>
   )
