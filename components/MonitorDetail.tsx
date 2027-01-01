@@ -11,12 +11,10 @@ export default function MonitorDetail({
   monitor,
   state,
   chartColors,
-  chartFill,
 }: {
   monitor: MonitorTarget
   state: MonitorState
   chartColors?: { line: string; text: string; grid: string }
-  chartFill?: boolean
 }) {
   const { t } = useTranslation('common')
 
@@ -103,7 +101,7 @@ export default function MonitorDetail({
 
       <DetailBar monitor={monitor} state={state} />
       {!monitor.hideLatencyChart && (
-        <DetailChart monitor={monitor} state={state} colors={chartColors} fill={chartFill} />
+        <DetailChart monitor={monitor} state={state} colors={chartColors} />
       )}
     </>
   )
