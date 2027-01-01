@@ -36,7 +36,7 @@ export default function Home({
       return <Text fw={700}>{t('Monitor not found', { id: monitorId })}</Text>
     }
     // Embed theme: follow the host page through CSS `color-scheme` (inherited by the iframe).
-    // Optional query overrides, each accepts "light,dark" hex values, e.g. ?line=525252,d4d4d4
+    // Optional query overrides, each accepts "light,dark" hex values, e.g. ?bg=fafafa,0a0a0a
     const q = new URLSearchParams(window.location.search)
     const pick = (name: string, light: string, dark: string) => {
       const [l, d = l] = (q.get(name) || `${light},${dark}`).split(',')
@@ -49,11 +49,12 @@ export default function Home({
     }
     const fg = pick('fg', '#171717', '#ededed')
     const muted = pick('muted', '#6b6b6b', '#8f8f8f')
+    const bg = pick('bg', '#fafafa', '#0a0a0a')
     return (
       <>
-        {/* Embed mode: transparent page + host palette (defaults match biliko.net) */}
+        {/* Embed mode: paint the page background + host palette (defaults match biliko.net) */}
         <style>{`
-          html, body { background: transparent !important; }
+          html, body { background: ${bg} !important; }
           :root {
             --mantine-color-text: ${fg} !important;
             --mantine-color-dimmed: ${muted} !important;
